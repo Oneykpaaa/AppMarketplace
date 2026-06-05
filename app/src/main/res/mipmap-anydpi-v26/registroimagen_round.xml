@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/registroimagen_background"/>
+    <foreground android:drawable="@mipmap/registroimagen_foreground"/>
+    <monochrome android:drawable="@mipmap/registroimagen_foreground"/>
+</adaptive-icon>
