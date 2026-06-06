@@ -22,6 +22,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".RegistroEmailActivity"
+            android:exported="false" />
+        <activity android:name=".LoginEmailActivity"
+            android:exported="false" />
+        <activity android:name=".DetalleProductoActivity"
+            android:exported="false" />
+        <activity android:name=".ChatActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

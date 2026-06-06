@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "664453693442",
+    "firebase_url": "https://appmarketplace-fb34d-default-rtdb.firebaseio.com",
+    "project_id": "appmarketplace-fb34d",
+    "storage_bucket": "appmarketplace-fb34d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:664453693442:android:1f0331bb0135480c52e71b",
+        "android_client_info": {
+          "package_name": "com.example.appmarketplace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkmmw-tyPbLuFSoj7xLL7UKoOYGvU7ix8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

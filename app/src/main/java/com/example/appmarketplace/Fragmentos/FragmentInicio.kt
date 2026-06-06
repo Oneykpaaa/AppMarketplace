@@ -1,60 +1,95 @@
 package com.example.appmarketplace.Fragmentos
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.example.appmarketplace.Adaptadores.AdaptadorAnuncio
+import com.example.appmarketplace.Adaptadores.AdaptadorCategoria
+import com.example.appmarketplace.Modelos.ModeloAnuncio
+import com.example.appmarketplace.Modelos.ModeloCategoria
 import com.example.appmarketplace.R
+import com.example.appmarketplace.databinding.FragmentInicioBinding
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [FragmentInicio.newInstance] factory method to
- * create an instance of this fragment.
- */
 class FragmentInicio : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private var _binding: FragmentInicioBinding? = null
+    private val binding get() = _binding!!
+    
+    private lateinit var listaAnunciosFull: List<ModeloAnuncio>
+    private var categoriaSeleccionada = "Todos"
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_inicio, container, false)
+    ): View {
+        _binding = FragmentInicioBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment FragmentInicio.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            FragmentInicio().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        
+        prepararDatos()
+        cargarCategorias()
+        mostrarAnuncios(listaAnunciosFull)
+        
+        binding.EtBuscar.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                filtrar(s.toString())
             }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+    }
+
+    private fun prepararDatos() {
+        listaAnunciosFull = listOf(
+            ModeloAnuncio("1", "iPhone 15 Pro", "$ 999.00", "Electrónica", "Hoy", R.mipmap.imageniphone, "Apple", "Nuevo", "El último iPhone con procesador A17 Pro y cámara de 48MP."),
+            ModeloAnuncio("2", "Sofá Cama", "$ 450.00", "Hogar", "Ayer", R.mipmap.imagensofa, "IKEA", "Usado - Como nuevo", "Sofá muy cómodo que se convierte en cama matrimonial en segundos."),
+            ModeloAnuncio("3", "Zapatillas Nike", "$ 120.00", "Moda", "Hace 3 días", R.mipmap.imagenzapatilla, "Nike", "Nuevo", "Zapatillas Air Max originales, muy cómodas para correr o caminar."),
+            ModeloAnuncio("4", "Bicicleta de Montaña", "$ 300.00", "Deportes", "Hace 1 semana", R.mipmap.imagenbicliqueta, "Trek", "Usado", "Bicicleta de montaña con suspensión delantera y 21 velocidades."),
+            ModeloAnuncio("5", "Laptop Gaming", "$ 1,200.00", "Electrónica", "Hace 2 horas", R.drawable.icono_anuncio, "ASUS", "Nuevo", "Laptop con RTX 4060, 16GB RAM y 512GB SSD. Perfecta para jugar."),
+            ModeloAnuncio("6", "Honda Civic 2020", "$ 18,000.00", "Vehículos", "Hace 5 horas", R.drawable.icono_anuncio, "Honda", "Usado", "Auto en excelentes condiciones, un solo dueño, servicios de agencia.")
+        )
+    }
+
+    private fun cargarCategorias() {
+        val listaCategorias = listOf(
+            ModeloCategoria("Todos"),
+            ModeloCategoria("Electrónica"),
+            ModeloCategoria("Vehículos"),
+            ModeloCategoria("Hogar"),
+            ModeloCategoria("Moda"),
+            ModeloCategoria("Deportes"),
+            ModeloCategoria("Juguetes")
+        )
+        val adaptador = AdaptadorCategoria(listaCategorias) { categoria ->
+            categoriaSeleccionada = categoria.nombre
+            filtrar(binding.EtBuscar.text.toString())
+        }
+        binding.rvCategorias.adapter = adaptador
+    }
+
+    private fun mostrarAnuncios(lista: List<ModeloAnuncio>) {
+        val adaptador = AdaptadorAnuncio(lista)
+        binding.rvAnuncios.adapter = adaptador
+    }
+
+    private fun filtrar(texto: String) {
+        val listaFiltrada = listaAnunciosFull.filter { anuncio ->
+            val coincideBusqueda = anuncio.titulo.lowercase().contains(texto.lowercase())
+            val coincideCategoria = categoriaSeleccionada == "Todos" || anuncio.categoria == categoriaSeleccionada
+            coincideBusqueda && coincideCategoria
+        }
+        mostrarAnuncios(listaFiltrada)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
